@@ -14,8 +14,27 @@ These changes mean that:
 * The path to the pre-built tudatpy package used by Sphinx is configurable via `tudatpy/docs/source/conf.py`
 
 ## Add or modify docstrings for an existing Python function with C++ backend
+1. Locate the Python bindings for the C++ function in the tudatpy repository. Bindings are defined in `exposed_*.cpp` files.
+2. Check that the binding declaration has `get_docstring("<name-of-function>").c_str()` as the last argument for the pybind11 function `def`. If doesn't have it, add it. 
+    * For example, the bindings for the Python function `legendre_normalization_factor` defined in [line 48 of tudatpy/kernel/expose_astro/expose_gravitation.cpp](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/expose_astro/expose_gravitation.cpp#L48):
+```python
+m.def("legendre_normalization_factor", # name of tudatpy Python function 
+          &tbm::calculateLegendreGeodesyNormalizationFactor, # name of tudat C++ function
+          py::arg("degree"), # first argument for the tudatpy function
+          py::arg("order"), # second argument for the tudatpy function
+          get_docstring("legendre_normalization_factor").c_str()); # docstrings for the tudatpy function
+``` 
+3. Open the tudatpy file `docstrings.h` and search for the name of your function:
+    * If the function is included in `docstrings.h`, edit the docstrings which are located directly below the function's name.
+    * If the function is not included, add it. For example, the docstrings for the Python function `legendre_normalization_factor` are declared in [line 2577 of docstrings.h](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/docstrings.h#L2577), inside the gravitation namespace.
+4. Build and the API documentation locally to verify the docstrings for the new function are working. See below for instructions on how to do this.
 
 ## Add or modify docstrings for an existing Python-native function (no C++ backend)
+1. Open the tudatpy `.py` file where the function is defined.
+2. Add or modify the function's docstrings in the usual Python way, inside the function declaration.
+    * See [elements.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/elements.py) and [horizons_ephemeris.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/horizons_ephemeris.py) for examples.
+3. Verify that the function is listed in the `.rst` file of the corresponding tudatpy module. `.rst` files are located in `tudatpy/docs/source`. If the function is not included in the file, add it.
+4. Build and the API documentation locally to verify the docstrings for the function are working. See below for instructions on how to do this.
 
 ## Add docstrings for a new Python function with a C++ backend
 1. Follow the tudat-team guidelines for adding a new function to tudat and its Python interface to tudatpy:
@@ -26,7 +45,7 @@ These changes mean that:
         * It is included in tudatpy via the Python function `legendre_normalization_factor`. The bindings that connect the C++ and Python functions are declared & defined in [line 48 of tudatpy/kernel/expose_astro/expose_gravitation.cpp](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/expose_astro/expose_gravitation.cpp#L48)
 2. Add the docstrings for the new Python function to docstrings.h.
     * For example, the docstrings for the Python function `legendre_normalization_factor` are declared in [line 2577 of docstrings.h](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/docstrings.h#L2577), inside the gravitation namespace.
-3. Go back to the binding definition created in step 1. Add `get_docstring("<name-of-function>").c_str()` as the last argument for the pybind11 function `def`.
+3. Go back to the binding definition created in step 1. Add `get_docstring("<name-of-function>").c_str()` as the last argument for the pybind11 function `def`. `get_docstring` will retrieve the documentation string from docstrings.h and`c_str` will convert it to a a C-style string, as required by pybind11's `def` function. 
     * For example, the bindings for the Python function `legendre_normalization_factor` defined in [line 48 of tudatpy/kernel/expose_astro/expose_gravitation.cpp](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/expose_astro/expose_gravitation.cpp#L48):
 ```python
 m.def("legendre_normalization_factor", # name of tudatpy Python function 
@@ -35,14 +54,14 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
           py::arg("order"), # second argument for the tudatpy function
           get_docstring("legendre_normalization_factor").c_str()); # docstrings for the tudatpy function
 ```
-4. Build and the API documentation locally to verify the docstrings for your new function are working. See below for instructions on how to do this.
+4. Build and the API documentation locally to verify the docstrings for the new function are working. See below for instructions on how to do this.
 
 ## Add docstings for a new Python-native function (no C++ backend)
 1. Follow the tudat-team guidelines for adding new Python-native functions.
-2. Add the docstrings for your function in the usual Python way, inside the function declaration
+2. Add the docstrings for the function in the usual Python way, inside the function declaration
     * See [elements.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/elements.py) and [horizons_ephemeris.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/horizons_ephemeris.py) for examples.
-3. Add the name of your function to the .rst file of the module containing your function. The .rst files are located in `tudatpy/docs/source`.
-4. Build and the API documentation locally to verify the docstrings for your new function are working. See below for instructions on how to do this.
+3. Add the name of the function to the `.rst` file of the module containing your function. `.rst` files are located in `tudatpy/docs/source`.
+4. Build and the API documentation locally to verify the docstrings for the new function are working. See below for instructions on how to do this.
 
 ## Build the tudatpy API documentation locally
 1. Start from a local copy of the tudat-bundle repository
