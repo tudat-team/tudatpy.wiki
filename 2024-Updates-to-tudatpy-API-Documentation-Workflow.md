@@ -18,6 +18,24 @@ These changes mean that:
 ## Add or modify docstrings for an existing Python-native function (no C++ backend)
 
 ## Add docstrings for a new Python function with a C++ backend
+1. Follow the tudat-team guidelines for adding a new function to tudat and its Python interface to tudatpy:
+    * Declare & define your function in tudat. Declaration are made in `*.h` files in the tudat/include directory. Definitions are made in `*.cpp` files in the tudat/src directory.
+    * Write the (pybind11) Python binding for your function in tudatpy. Bindings are defined in the `exposed_*.cpp` files.
+    * Example: 
+        * The tudat function `calculateLegendreGeodesyNormalizationFactor` is declared in [line 672 of tudat/include/tudat/math/basic/legendrePolynomials.h](https://github.com/tudat-team/tudat/blob/687fcf71ff93a1450ab8f794b2ae123faef742d8/include/tudat/math/basic/legendrePolynomials.h#L672) and defined in [line 827 of tudat/src/math/basic/legendrePolynomials.cpp](https://github.com/tudat-team/tudat/blob/687fcf71ff93a1450ab8f794b2ae123faef742d8/src/math/basic/legendrePolynomials.cpp#L827).
+        * It is included in tudatpy via the Python function `legendre_normalization_factor`. The bindings that connect the C++ and Python functions are declared & defined in [line 48 of tudatpy/kernel/expose_astro/expose_gravitation.cpp](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/expose_astro/expose_gravitation.cpp#L48)
+2. Add the docstrings for the new Python function to docstrings.h.
+    * For example, the docstrings for the Python function `legendre_normalization_factor` are declared in [line 2577 of docstrings.h](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/docstrings.h#L2577), inside the gravitation namespace.
+3. Go back to the binding definition created in step 1. Add `get_docstring("<name-of-function>").c_str()` as the last argument for the pybind11 function `def`.
+    * For example, the bindings for the Python function `legendre_normalization_factor` defined in [line 48 of tudatpy/kernel/expose_astro/expose_gravitation.cpp](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/expose_astro/expose_gravitation.cpp#L48):
+```python
+m.def("legendre_normalization_factor", # name of tudatpy Python function 
+          &tbm::calculateLegendreGeodesyNormalizationFactor, # name of tudat C++ function
+          py::arg("degree"), # first argument for the tudatpy function
+          py::arg("order"), # second argument for the tudatpy function
+          get_docstring("legendre_normalization_factor").c_str()); # docstrings for the tudatpy function
+```
+4. Build and the API documentation locally to verify the docstrings for your new function are working. See below for instructions on how to do this.
 
 ## Add docstings for a new Python-native function (no C++ backend)
 1. Follow the tudat-team guidelines for adding new Python-native functions.
