@@ -68,7 +68,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
 2. Checkout the desired branches of tudat and tudatpy
 3. Follow the instructions in the tudat-bundle README file to build tudatpy.
     * By default, tudat-bundle will build the package in `tudat-bundle/build/tudatpy`. This path, used by Sphinx, is hard-coded in `tudatpy/docs/source/conf.py`. If you have built tudatpy in a different directory, modify the path in conf.py
-4. Go to `tudat-bundle/tudatpy/docs/` and run `make html` to generate the documentation in html format
+4. With the tudat-bundle conda environment used in step 3 still activated, go to `tudat-bundle/tudatpy/docs/` and run `make html` to generate the documentation in html format. The newly created html files can be found in `tudat-bundle/tudatpy/docs/build/html/` 
     * The packages needed to build the documentation are part of the tudat-bundle conda environment used in step 3.
 5. Open the `tudatpy/docs/build/html/index.html` file with a web browser and enjoy the docs!
 
