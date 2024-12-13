@@ -1,4 +1,4 @@
-In 2024, significant updates were made to the tudatpy API documentation generation system as part of a collaboration between the Tudat team and TU Delft’s [Digital Competence Centre](dcc.tudelft.nl). These updates introduced several key changes:
+In 2024, significant updates were made to the tudatpy API documentation generation system as part of a collaboration between the Tudat team and TU Delft’s [Digital Competence Centre](https://www.tudelft.nl/index.php?id=67120&L=1/). These updates introduced several key changes:
 * The functionality of `tudat-multidoc` was deprecated. It was used a single time to produce:
     * `docstrings.h`: A file containing the docstrings for all tudatpy functions with a C++ backend.
     * `*.rst files`: documentation source files used by Sphinx to generate HTML pages.
@@ -16,7 +16,7 @@ These changes mean that:
 
 ## Add or modify docstrings for an existing Python function with C++ backend
 1. Locate the Python bindings for the C++ function in the tudatpy repository. Bindings are defined in `exposed_*.cpp` files.
-2. Check that the binding declaration has `get_docstring("<name-of-function>").c_str()` as the last argument for the pybind11 function `def`. If doesn't have it, add it. 
+2. Check that the binding declaration has `get_docstring("<name-of-function>").c_str()` as the last argument for the pybind11 function `def`. If it doesn't have it, add it. 
     * For example, the bindings for the Python function `legendre_normalization_factor` defined in [line 48 of tudatpy/kernel/expose_astro/expose_gravitation.cpp](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/expose_astro/expose_gravitation.cpp#L48):
 ```python
 m.def("legendre_normalization_factor", # name of tudatpy Python function 
