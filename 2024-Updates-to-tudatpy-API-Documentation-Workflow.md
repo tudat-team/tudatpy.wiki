@@ -37,7 +37,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
 2. Add or modify the function's docstrings in the usual Python way, inside the function declaration.
     * See [elements.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/elements.py) and [horizons_ephemeris.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/horizons_ephemeris.py) for examples.
 3. Verify that the function is listed in the `.rst` file of the corresponding tudatpy module. `.rst` files are located in `tudatpy/docs/source`. If the function is not included in the file, add it following the syntax of other functions listed in the file.
-4. Build tudatpy and the API documentation locally to verify the docstrings for the function are working. See below for instructions on how to do this.
+4. Build tudatpy and the API documentation locally to verify the docstrings for the function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
 
 
 ## Add docstrings for a new Python function with a C++ backend
@@ -66,7 +66,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
         ![lnf_docstrings](https://github.com/user-attachments/assets/0c1dbced-b6f6-440e-8b23-189d74ce65f6)
         </details>
 
-5. Build tudatpy and the API documentation locally to verify the docstrings for the new function are working. See below for instructions on how to do this.
+5. Build tudatpy and the API documentation locally to verify the docstrings for the new function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
 
 
 ## Add docstings for a new Python-native function (no C++ backend)
@@ -74,7 +74,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
 2. Add the docstrings for the function in the usual Python way, inside the function declaration
     * See [elements.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/elements.py) and [horizons_ephemeris.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/horizons_ephemeris.py) for examples.
 3. Ensure that the function is included in the `.rst` file of the corresponding tudatpy module, located in the `tudatpy/docs/source` directory. If the function is missing, add it to the file using the same syntax as the other listed functions.
-4. Build tudatpy and the API documentation locally to verify the docstrings for the new function are working. See below for instructions on how to do this.
+4. Build tudatpy and the API documentation locally to verify the docstrings for the new function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
 
 
 ## Build the tudatpy API documentation locally
