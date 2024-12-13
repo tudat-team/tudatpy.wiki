@@ -29,7 +29,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
     * If the function is included in `docstrings.h`, edit the docstrings which are located directly below the function's name.
     * If the function is not included, add it. For example, the docstrings for the Python function `legendre_normalization_factor` are declared in [line 2577 of docstrings.h](https://github.com/tudat-team/tudatpy/blob/3266a082b67a261429079f5159934cda37692932/tudatpy/kernel/docstrings.h#L2577), inside the gravitation namespace.
 4. Verify that the function is listed in the `.rst` file of the corresponding tudatpy module. `.rst` files are located in `tudatpy/docs/source`. If the function is not included in the file, add it following the syntax of other functions listed in the file.
-5. Build tudatpy and the API documentation locally to verify the docstrings for the new function are working. See below for instructions on how to do this.
+5. Build tudatpy and the API documentation locally to verify if the docstrings for the new function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
 
 
 ## Add or modify docstrings for an existing Python-native function (no C++ backend)
