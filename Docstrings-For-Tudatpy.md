@@ -329,6 +329,7 @@ Also notice how the Examples field specifies the `.. code-block:: python` direct
 #### Documenting a Derived Class
 
 Derived classes follow the same rules as [base classes](#documenting-a-base-class) and should be clearly identified as such in the description.
+The corresponding base class should also be mentioned. 
 
 ### Enumerations
 Enumerations follow the same rules as [base and derived classes](#documenting-a-base-class) and should be clearly identified as such in the description.
@@ -348,6 +349,7 @@ As an additional resource, we have assembled some templates to kickstart the wri
         Function for ... (short description - first line of extended description)
         
         Function for ... (extended description)
+        Associated base class: :class:'<base_class>'
         
         Examples
         --------
