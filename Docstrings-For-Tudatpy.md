@@ -2,7 +2,7 @@ This guide first explains what docstrings are, followed by why, when, where, and
 You will also find [ad-hoc docstrings templates](#docstrings-templates) to get you started!
 
 > **_NOTE:_**  
-> Before diving into this guide, you should be familiar with the page: [API structure definition](add link) and [Exposing C++ to Python](add_link).
+> Before diving into this guide, you should be familiar with the page: [Exposing C++ to Python](https://tudat-developer.readthedocs.io/en/latest/primer/software/exposing_cpp.html#exposing-c-to-python).
 
 ## What are docstrings?
 Docstrings are special comments in your code that explain what it does and how to use it. \
