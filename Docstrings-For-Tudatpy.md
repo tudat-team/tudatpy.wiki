@@ -184,7 +184,7 @@ static inline std::string get_docstring(std::string name) {
 ```
 So we have added **items (functions)** to our **containers (namespaces)**. And, just like containers that need to be closed after adding items, a namespace must also be properly closed once it is opened. 
 
-This is achieved by adding the missing closing curly brackets for each namespace of the tree. In our example, we then need to close three curly brackets. 
+This is achieved by adding the missing curly brackets for each namespace of the tree. In our example, we then need to close three curly brackets. 
 
 ``` C++
 namespace tudatpy {
