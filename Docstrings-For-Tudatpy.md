@@ -1,4 +1,4 @@
-# Docstrings for Tudatpy
+# Docstrings For Tudatpy
 
 This guide first explains what docstrings are, followed by why, when, where, and especially **how to write them for TudatPy**.
 You will also find ad-hoc documentation templates to get you started!
