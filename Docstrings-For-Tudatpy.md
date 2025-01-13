@@ -1,5 +1,5 @@
 This guide first explains what docstrings are, followed by why, when, where, and especially **how to write them for TudatPy**.
-You will also find ad-hoc documentation templates to get you started!
+You will also find [ad-hoc docstrings templates](#docstrings-templates) to get you started!
 
 > **_NOTE:_**  
 > Before diving into this guide, you should be familiar with the page: [API structure definition](add link) and [Exposing C++ to Python](add_link).
