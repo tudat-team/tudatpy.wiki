@@ -351,6 +351,16 @@ As an additional resource, we have assembled some templates to kickstart the wri
         Function for ... (extended description)
         Associated base class: :class:'<base_class>'
         
+        Parameters
+        ----------
+        <arg_name> : <arg_type>
+            <add_description>
+        
+        Returns
+        -------
+        <return_type>
+            <add_description>
+        
         Examples
         --------
         .. code-block:: python
