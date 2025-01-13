@@ -58,9 +58,6 @@ Examples
 - Professionalism: well-documented code is easier to share and collaborate on. 
 - Integration with tools: Docstrings work with IDEs, linters, and tools like help() in Python to provide instant documentation.
 
-The source of docstrings is located in the [*tudatpy/kernel/docstrings.h*](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/kernel/docstrings.h) file.
-This is a very long file that, at a first glance, might seem complex, but gets very clear as soon as you start familiarizing with it. Let's give it a shot, shall we?
-
 ## When to write docstrings? 
 
 - When adding a new functionality
