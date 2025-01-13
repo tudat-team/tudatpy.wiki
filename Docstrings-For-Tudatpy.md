@@ -125,7 +125,7 @@ Examples
 ```
 #### Namespaces
 Each function in the `docstrings.h` file belongs to a given *tree* of **namespaces**.\
-You can picture **namespaces** as containers that organize code and prevent naming conflicts by grouping related identifiers (such as variables, functions, classes, or modules) under a common name.\
+You can picture **namespaces** as containers that organize code and prevent naming conflicts by grouping related identifiers (such as functions, classes, or enumerations) under a common name.\
 Namespaces are defined throughout the `docstrings.h` file.\
 The tudatpy namespace serves as the root for all other namespaces, with each additional namespace branching out from it. Below is the namespace hierarchy to which the `body_origin_link_end_id()` function belongs:
 
