@@ -78,7 +78,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
 
 
 ## Build the tudatpy API documentation locally
-1. Start from a local copy of the tudat-bundle repository
+1. Start from a local copy of the [tudat-bundle](https://github.com/tudat-team/tudat-bundle) repository
 2. Checkout the desired branches of tudat and tudatpy
 3. Follow the instructions in the tudat-bundle README file to build tudatpy.
     * By default, tudat-bundle will build the package in `tudat-bundle/build/tudatpy`. This path, used by Sphinx, is hard-coded in `tudatpy/docs/source/conf.py`. If you have built tudatpy in a different directory, modify the path in conf.py
