@@ -85,5 +85,7 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
 4. With the tudat-bundle conda environment used in step 3 still activated, go to `tudat-bundle/tudatpy/docs/` and run `make html` to generate the documentation in html format. The newly created html files can be found in `tudat-bundle/tudatpy/docs/build/html/` 
     * The packages needed to build the documentation are part of the tudat-bundle conda environment used in step 3.
 5. Open the `tudatpy/docs/build/html/index.html` file with a web browser and enjoy the docs!
-
+6. Making changes and updating the local build:
+    * You modified the `.cpp` exposure files: Go back to step 3 and recompile Tudatpy before rerunning Sphinx
+    * You *only* modified the `.rst` files: Go back to step 4 and rerun Sphinx
 
