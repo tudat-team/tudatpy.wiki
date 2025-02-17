@@ -76,6 +76,19 @@ m.def("legendre_normalization_factor", # name of tudatpy Python function
 3. Ensure that the function is included in the `.rst` file of the corresponding tudatpy module, located in the `tudatpy/docs/source` directory. If the function is missing, add it to the file using the same syntax as the other listed functions.
 4. Build tudatpy and the API documentation locally to verify the docstrings for the new function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
 
+## Add docstrings for a constant with C++ backend
+Different from the previous exposure methods, constants are not documented in the C++ or Python source code directly, but are documented in the corresponding `.rst` file.
+Since constants are exposed as module attributes, they cannot be assigned a docstring with pybind11 natively. Instead, the automatically generated docstring from autodoc is overwritten with a custom docstring (see https://github.com/tudat-team/tudatpy/pull/240 for details).
+
+To add or modify a constants docstring, go to the `tudatpy/docs/source/constants.rst` file, add the to-be-documented constant using the `.. autodata::` directive and add the docstring as such:
+
+```rst
+.. autodata:: tudatpy.constants.SEA_LEVEL_GRAVITATIONAL_ACCELERATION
+    
+    Standard gravitational acceleration at sea-level.
+    
+```
+The constants type will be automatically inferred from the variable type and prepended to the docstring using the [process_constants_docstring](https://github.com/tudat-team/tudatpy/blob/develop/docs/source/conf.py#L95) function.
 
 ## Build the tudatpy API documentation locally
 1. Start from a local copy of the [tudat-bundle](https://github.com/tudat-team/tudat-bundle) repository
