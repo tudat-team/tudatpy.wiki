@@ -334,6 +334,9 @@ The corresponding base class should also be mentioned.
 ### Enumerations
 Enumerations follow the same rules as [base and derived classes](#documenting-a-base-class) and should be clearly identified as such in the description.
 
+### Constants
+Unlike the previously mentioned documentations, constants are not documented in the source code directly but rather in the `.rst` files. See [add-docstrings-for-a-constant-with-c-backend](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#add-docstrings-for-a-constant-with-c-backend) or https://github.com/tudat-team/tudatpy/pull/240 for details.
+
 # Docstrings Templates
 As an additional resource, we have assembled some templates to kickstart the writing process of docstrings.
 
