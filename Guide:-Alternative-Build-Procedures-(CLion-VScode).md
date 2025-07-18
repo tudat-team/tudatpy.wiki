@@ -1,5 +1,5 @@
 ## Objective
-While instructions to build Tudatpy in a standard way (recommended) are found in the README file of the repository, some users might need (or prefer to have) alternative ways to build it. Within this wiki, we show how to do that with two IDEs: CLion and VScode.
+While instructions to build Tudatpy in a standard way (**recommended**) are found in the README file of the Tudatpy repository, some users might need (or prefer to have) alternative ways to build it. Within this wiki, we show how to do that with two IDEs: CLion and VScode.
 
 ### Alternative Build Procedure: CLion
 
