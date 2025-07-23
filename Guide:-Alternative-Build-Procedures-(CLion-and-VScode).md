@@ -59,8 +59,81 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 1. **Create the `CMakePresets.json` file** in the root directory of your project. Use the following template with necessary adjustments (adjustments to be made are indicated by a "<---- CHANGE THIS" comment on each relevant line):
 
 ```other
-{  
- "version": 3, "cmakeMinimumRequired": { "major": 3, "minor": 19, "patch": 0 }, "configurePresets": [ { "name": "default", "hidden": false, "generator": "Unix Makefiles", // Set this based on the OS: "Unix Makefiles" for Linux/macOS, "Ninja" or "Visual Studio" for Windows "binaryDir": "${sourceDir}/build", // Build directory "cacheVariables": { "CMAKE_PREFIX_PATH": "/path/to/your/conda/environment", // <--- CHANGE THIS: Set this to your conda environment or other toolchain path "CMAKE_INSTALL_PREFIX": "/path/to/your/conda/environment", // <--- CHANGE THIS "CMAKE_CXX_STANDARD": "14", // The C++ standard to use "Boost_NO_BOOST_CMAKE": "ON", // Ensures that the system-installed Boost CMake files are not used "CMAKE_BUILD_TYPE": "Release", // Default to Release build "TUDAT_BUILD_TESTS": "ON" // Set to ON to build tests by default } }, { "name": "debug", "inherits": "default", "description": "Debug build configuration", "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" // Use Debug mode for this preset } }, { "name": "no-tests", "inherits": "default", "description": "Build without tests", "cacheVariables": { "TUDAT_BUILD_TESTS": "OFF" // Disable test building in this preset } } ], "buildPresets": [ { "name": "default", "hidden": false, "configurePreset": "default", // Use the default configuration preset "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores "targets": [ "all" // Build the default target (usually all) ] }, { "name": "debug-build", "configurePreset": "debug", // Use the debug configuration preset "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores "targets": [ "all" ] }, { "name": "build-no-tests", "configurePreset": "no-tests", // Use the no-tests configuration preset "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores "targets": [ "all" ] }, { "name": "clean", "configurePreset": "default", "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores "targets": [ "clean" // Run the clean target ] } ]}  
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 19,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": false,
+            "generator": "Unix Makefiles", // Set this based on the OS: "Unix Makefiles" for Linux/macOS, "Ninja" or "Visual Studio" for Windows 
+            "binaryDir": "${sourceDir}/build", // Build directory 
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "/path/to/your/conda/environment", // <--- CHANGE THIS: Set this to your conda environment or other toolchain path
+                "CMAKE_INSTALL_PREFIX": "/path/to/your/conda/environment", // <--- CHANGE THIS 
+                "CMAKE_CXX_STANDARD": "14", // The C++ standard to use 
+                "Boost_NO_BOOST_CMAKE": "ON", // Ensures that the system-installed Boost CMake files are not used 
+                "CMAKE_BUILD_TYPE": "Release", // Default to Release build 
+                "TUDAT_BUILD_TESTS": "ON" // Set to ON to build tests by default 
+            }
+        },
+        {
+            "name": "debug",
+            "inherits": "default",
+            "description": "Debug build configuration",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug" // Use Debug mode for this preset 
+            }
+        },
+        {
+            "name": "no-tests",
+            "inherits": "default",
+            "description": "Build without tests",
+            "cacheVariables": {
+                "TUDAT_BUILD_TESTS": "OFF" // Disable test building in this preset 
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "hidden": false,
+            "configurePreset": "default", // Use the default configuration preset 
+            "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores 
+            "targets": [
+                "all" // Build the default target (usually all) 
+            ]
+        },
+        {
+            "name": "debug-build",
+            "configurePreset": "debug", // Use the debug configuration preset 
+            "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores 
+            "targets": [
+                "all"
+            ]
+        },
+        {
+            "name": "build-no-tests",
+            "configurePreset": "no-tests", // Use the no-tests configuration preset 
+            "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores 
+            "targets": [
+                "all"
+            ]
+        },
+        {
+            "name": "clean",
+            "configurePreset": "default",
+            "jobs": 8, //<--- CHANGE THIS: Parallel build with N cores 
+            "targets": [
+                "clean" // Run the clean target 
+            ]
+        }
+    ]
+}
 ```
 
 >**Notes** (on the json file configuration) 
@@ -76,6 +149,8 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 >	- `no-tests`: Builds the project without tests.
 >	- `clean`: Cleans the build directory.
 
+> [!WARNING]  
+> Quitting and reopening VSCode is necessary if you create the `CMakePresets.json` file within VSCode. Otherwise, your presets won't load in the CMake extension.
 2. **Open VSCode** in your project directory.
 3. Open the Command Palette (`F1` or `Ctrl+Shift+P`) and run the command `CMake: Select Configure Preset`.
 4. Choose one of the configure presets:
