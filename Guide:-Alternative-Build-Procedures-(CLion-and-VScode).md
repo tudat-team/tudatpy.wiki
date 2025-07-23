@@ -136,14 +136,14 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 }
 ```
 
->**Notes** (on the json file configuration) 
->**CMAKE_PREFIX_PATH**: `CMAKE_PREFIX_PATH` is the same as `CMAKE_INSTALL_PREFIX` and it is the same path as the <CONDA PREFIX PATH> defined above.  if you are unsure, type `conda activate tudat-bundle && echo $CONDA_PREFIX` in the terminal to get the right path. Defining it properly critical to ensure CMake can find the necessary libraries and dependencies.
->- **Generator**: Depending on your OS, the generator should be:
+> [!NOTE] 
+> **CMAKE_PREFIX_PATH**: `CMAKE_PREFIX_PATH` is the same as `CMAKE_INSTALL_PREFIX` and it is the same path as the <CONDA PREFIX PATH> defined above.  if you are unsure, type `conda activate tudat-bundle && echo $CONDA_PREFIX` in the terminal to get the right path. Defining it properly critical to ensure CMake can find the necessary libraries and dependencies.
+> - **Generator**: Depending on your OS, the generator should be:
 >	- `"Unix Makefiles"` for **macOS** and **Linux**.
 >	- `"Ninja"` for **Windows** (if Ninja is installed).
 >	- `"Visual Studio"` for **Windows** if using Visual Studio.
->- **Parallel Jobs**: The `jobs` key is used to specify the number of jobs for parallel builds. Set the number of cores to be used for the >build.
->- **Presets**:
+> - **Parallel Jobs**: The `jobs` key is used to specify the number of jobs for parallel builds. Set the number of cores to be used for the >build.
+> - **Presets**:
 >	- `default`: Builds the project in Release mode with tests.
 >	- `debug`: Builds the project in Debug mode.
 >	- `no-tests`: Builds the project without tests.
@@ -151,6 +151,7 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 
 > [!WARNING]  
 > Quitting and reopening VSCode is necessary if you create the `CMakePresets.json` file within VSCode. Otherwise, your presets won't load in the CMake extension.
+
 2. **Open VSCode** in your project directory.
 3. Open the Command Palette (`F1` or `Ctrl+Shift+P`) and run the command `CMake: Select Configure Preset`.
 4. Choose one of the configure presets:
