@@ -7,49 +7,50 @@ You will also find [ad-hoc docstrings templates](#docstrings-templates) to get y
 ## What are docstrings?
 Docstrings are special comments in your code that explain what it does and how to use it. \
 In **C++**, they are written using **raw string literals** (`R"(...)`). In **python**, they are written using **triple quotes** (`"""`). \
-Just as an example, here is the actual tudatpy docstring for the function `body_origin_link_end_id()` of the `estimation_setup.observation` module. \
+Just as an example, here is the actual tudatpy exposure and docstring for the function `body_origin_link_end_id()` of the `estimation_setup.observable_models_setup.links` module. \
 For context: this function enables the creation of a link identifier (e.g., receiver, transmitter, etc.) for a specified body. However, this should already be evident from the docstring. 😉
 
 ``` C++
 
-    } else if(name == "body_origin_link_end_id" ) {
-        return R"(
-        
-Function to create a link end identifier for the origin (typically center of mass) of a body.
+m.def( "body_origin_link_end_id",
+           py::overload_cast< const std::string& >( &tom::linkEndId ),
+           py::arg( "body_name" ),
+           R"doc(
 
-Function to create a link end identifier for the origin (typically center of mass) of a body.
-Using this option will simulate the origin of a body transmitter, receiving, etc. the observation.
-Although this is typically not physically realistic, it can be a useful approximation, in particular for simulation studies.
+ Function to create a link end identifier for the origin (typically center of mass) of a body.
+
+ Function to create a link end identifier for the origin (typically center of mass) of a body.
+ Using this option will simulate the origin of a body transmitter, receiving, etc. the observation.
+ Although this is typically not physically realistic, it can be a useful approximation, in particular for simulation studies.
 
 
-Parameters
-----------
-body_name : str
-    Name of the body   
+ Parameters
+ ----------
+ body_name : str
+     Name of the body
 
-Returns
--------
-LinkEndId
-    A LinkEndId object representing the center of mass of a body
+ Returns
+ -------
+ LinkEndId
+     A LinkEndId object representing the center of mass of a body
 
-Examples
---------
-.. code-block:: python
+ Examples
+ --------
+ .. code-block:: python
 
-    # Code Snippet to showcase the use of the body_origin_link_end_id
-    from tudatpy.numerical_simulation.estimation_setup import observation
+     # Code Snippet to showcase the use of the body_origin_link_end_id
+     from tudatpy.estimation.observable_models_setup import links
 
-    # Input of body_origin_link_end_id are strings (name of bodies, or satellites, or ground stations, etc...)
-    receiver = "Earth"
-    transmitter = "Delfi-C3"
+     # Input of body_origin_link_end_id are strings (name of bodies, or satellites, or ground stations, etc...)
+     receiver = "Earth"
+     transmitter = "Delfi-C3"
 
-    # Call and print observation.body_origin_link_end_id with the proper inputs (receiver, transmitter)
-    # a LinkEndId object is returned for both receiver and transmitter
-    print(observation.body_origin_link_end_id(receiver))
-    print(observation.body_origin_link_end_id(transmitter))
-    
-    
-)";
+     # Call and print links.body_origin_link_end_id with the proper inputs (receiver, transmitter)
+     # a LinkEndId object is returned for both receiver and transmitter
+     print(links.body_origin_link_end_id(receiver))
+     print(links.body_origin_link_end_id(transmitter))
+
+     )doc" );
 
 ```
 
@@ -66,145 +67,8 @@ Examples
 More in general, it's always a good time to write docstrings! 😜 
 
 ## Where to Write Docstrings?
-As for tudatpy, the source of docstrings is located in the [*tudatpy/kernel/docstrings.h*](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/kernel/docstrings.h) file.
-This is a very long file that, at a first glance, might seem complex, but gets very clear as soon as you start familiarizing with it. Let's give it a shot, shall we?
 
-> **_NOTE:_**  
-> If you are already familiar with the docstrings.h file, you can skip the following "[Understanding the docstrings.h file structure](#understanding-the-docstringsh-file-structure)" and go directly to the "[How to write docstrings?](#how-to-write-docstrings)" section.
-> 
-### Understanding the docstrings.h file structure
-The `docstrings.h` file might seem complex, so let's try to break down its structure here.
-
-#### Else if statements
-
-At a high level, the `docstrings.h` file contains a bunch of `else if()` statements, each relating functions to their docstrings.
-Let's take a look again at the `body_origin_link_end_id()` function of the `observation` observation module, whose docstring we have already encountered above.
-In this case, the docstring (everything contained in the `R"(...)` part) is linked to its function (whose name is specified in `else if (name == "...")` part).
-
-``` C++
-
-    } else if(name == "body_origin_link_end_id" ) {
-        return R"(
-        
-Function to create a link end identifier for the origin (typically center of mass) of a body.
-
-Function to create a link end identifier for the origin (typically center of mass) of a body.
-Using this option will simulate the origin of a body transmitter, receiving, etc. the observation.
-Although this is typically not physically realistic, it can be a useful approximation, in particular for simulation studies.
-
-
-Parameters
-----------
-body_name : str
-    Name of the body   
-
-Returns
--------
-LinkEndId
-    A LinkEndId object representing the center of mass of a body
-
-Examples
---------
-.. code-block:: python
-
-    # Code Snippet to showcase the use of the body_origin_link_end_id
-    from tudatpy.numerical_simulation.estimation_setup import observation
-
-    # Input of body_origin_link_end_id are strings (name of bodies, or satellites, or ground stations, etc...)
-    receiver = "Earth"
-    transmitter = "Delfi-C3"
-
-    # Call and print observation.body_origin_link_end_id with the proper inputs (receiver, transmitter)
-    # a LinkEndId object is returned for both receiver and transmitter
-    print(observation.body_origin_link_end_id(receiver))
-    print(observation.body_origin_link_end_id(transmitter))
-    
-    
-)";
-
-```
-#### Namespaces
-Each function in the `docstrings.h` file belongs to a given *tree* of **namespaces**.\
-You can picture **namespaces** as containers that organize code and prevent naming conflicts by grouping related identifiers (such as functions, classes, or enumerations) under a common name.\
-Namespaces are defined throughout the `docstrings.h` file.\
-The tudatpy namespace serves as the root for all other namespaces, with each additional namespace branching out from it. Below is the namespace hierarchy to which the `body_origin_link_end_id()` function belongs:
-
-``` C++
-tudatpy  
-├── numerical_simulation  
-│   ├── estimation_setup  
-│   │   ├── observation  
-│   │   │   ├── body_origin_link_end_id
-```
-To define a new namespace in the `docstrings.h` file, you can simply type:
-``` C++
-namespace <name_of_namespace> { 
-
-```
-this should always be followed by the definition of a function C++ function, named `get_docstring()`,  that returns a specific docstring based on the input name.
-
-``` C++
-static inline std::string get_docstring(std::string name) {
-
-    if (name == "test") {
-        return "test";
-}
-```
-
-For instance, here's how the `transfer_trajectory` module, belonging to the `tudatpy - trajectory_design` tree  is initialized in the `docstrings.h` file:
-```
-namespace tudatpy {
-namespace trajectory_design {
-namespace transfer_trajectory {
-
-static inline std::string get_docstring(std::string name) {
-
-    if (name == "test") {
-        return "test";
-}
-```
-
-Adding a new function to be documented is then achieved by inserting a first `else if` statement, as shown below. 
-
-``` C++
-namespace tudatpy {
-namespace trajectory_design {
-namespace transfer_trajectory {
-
-static inline std::string get_docstring(std::string name) {
-
-    if (name == "test") {
-        return "test";
-}
-    else if(name == "<new_function_to_document>") {
-         return R"(
-        <write_your_docstrings_here>.
-    )";
-}
-```
-So we have added **items (functions)** to our **containers (namespaces)**. And, just like containers that need to be closed after adding items, a namespace must also be properly closed once it is opened. 
-
-This is achieved by adding the missing curly brackets for each namespace of the tree. In our example, we then need to close three curly brackets. 
-
-``` C++
-namespace tudatpy {
-namespace trajectory_design {
-namespace transfer_trajectory {
-
-static inline std::string get_docstring(std::string name) {
-
-    if (name == "test") {
-        return "test";
-}
-    else if(name == "<new_function_to_document>") {
-         return R"(
-        <write_your_docstrings_here>.
-    )";
-}
-}
-}
-}
-```
+As for tudatpy, the source of docstrings is located in the same files where the C++ code is exposed to Python. For the example above, this is [*expose_links.cpp*](https://github.com/tudat-team/tudatpy/blob/develop/src/tudatpy/estimation/observable_models_setup/links/expose_links.cpp) 
 
 ## How to Write Docstrings?
 Adding docstrings to a function, class or enumeration within a given namespace becomes straightforward once you establish clear rules for writing them.
