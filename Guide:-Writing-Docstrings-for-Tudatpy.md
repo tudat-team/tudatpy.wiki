@@ -5,8 +5,8 @@ You will also find [ad-hoc docstrings templates](#docstrings-templates) to get y
 > Before diving into this guide, you should be familiar with the page: [Exposing C++ to Python](https://tudat-developer.readthedocs.io/en/latest/primer/software/exposing_cpp.html#exposing-c-to-python).
 
 ## What are docstrings?
-Docstrings are special comments in your code that explain what it does and how to use it. \
-In **C++**, they are written using **raw string literals** (`R"(...)`). In **python**, they are written using **triple quotes** (`"""`). \
+Docstrings are special comments in your code that explain what it does and how to use it. In Tudatpy, we use these docstrings to generate both our [*API documentation*](https://py.api.tudat.space/en/latest/) and our stubs that are used by an IDE for autocompletion \
+In **C++**, docstrings are written using **raw string literals** (`R"(...)`). In **python**, they are written using **triple quotes** (`"""`). \
 Just as an example, here is the actual tudatpy exposure and docstring for the function `body_origin_link_end_id()` of the `estimation_setup.observable_models_setup.links` module. \
 For context: this function enables the creation of a link identifier (e.g., receiver, transmitter, etc.) for a specified body. However, this should already be evident from the docstring. 😉
 
