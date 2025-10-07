@@ -91,13 +91,13 @@ To add or modify a constants docstring, go to the `tudatpy/docs/source/constants
 The constants type will be automatically inferred from the variable type and prepended to the docstring using the [process_constants_docstring](https://github.com/tudat-team/tudatpy/blob/develop/docs/source/conf.py#L95) function.
 
 ## Build the tudatpy API documentation locally
-1. Start from a local copy of the [tudat-bundle](https://github.com/tudat-team/tudat-bundle) repository
-2. Checkout the desired branches of tudat and tudatpy
-3. Follow the instructions in the tudat-bundle README file to build tudatpy.
-    * By default, tudat-bundle will build the package in `tudat-bundle/build/tudatpy`. This path, used by Sphinx, is hard-coded in `tudatpy/docs/source/conf.py`. If you have built tudatpy in a different directory, modify the path in conf.py
-4. With the tudat-bundle conda environment used in step 3 still activated, go to `tudat-bundle/tudatpy/docs/` and run `make html` to generate the documentation in html format. The newly created html files can be found in `tudat-bundle/tudatpy/docs/build/html/` 
-    * The packages needed to build the documentation are part of the tudat-bundle conda environment used in step 3.
-5. Open the `tudatpy/docs/build/html/index.html` file with a web browser and enjoy the docs!
+1. Start from a local copy of the [tudatpy](https://github.com/tudat-team/tudatpy) repository
+2. Checkout the desired branch of tudatpy
+3. Follow the instructions in the tudatpy README file to build tudatpy.
+    * By default, tudatpy will build the package in `tudatpy/build`. This path, used by Sphinx, is hard-coded in `tudatpy/docs/tudatpy/source/`. If you have built tudatpy in a different directory, modify the path in conf.py
+4. With the tudatpy conda environment used in step 3 still activated, go to `tudatpy/docs/tudatpy/` and run `make html` to generate the documentation in html format. The newly created html files can be found in `tudatpy/docs/tudatpy/docs/build/html/` 
+    * The packages needed to build the documentation are part of the tudatpy conda environment used in step 3.
+5. Open the `tudatpy/docs/tudatpy/docs/build/html/` file with a web browser and enjoy the docs!
 6. Making changes and updating the local build:
     * You modified the `.cpp` exposure files: Go back to step 3 and recompile Tudatpy before rerunning Sphinx
     * You *only* modified the `.rst` files: Go back to step 4 and rerun Sphinx
