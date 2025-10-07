@@ -92,44 +92,42 @@ While the [numpydoc list of available fields](https://numpydoc.readthedocs.io/en
 One example is often more valuable than words, so let's take a look (again!) at the docstrings for the `body_origin_link_end_id()` function of the `observation` module.
 
 ``` C++
-    } else if(name == "body_origin_link_end_id" ) {
-        return R"(
+    R"doc(
 
-Function to create a link end identifier for the origin (typically center of mass) of a body.
+ Function to create a link end identifier for the origin (typically center of mass) of a body.
 
-Function to create a link end identifier for the origin (typically center of mass) of a body.
-Using this option will simulate the origin of a body transmitter, receiving, etc. the observation.
-Although this is typically not physically realistic, it can be a useful approximation, in particular for simulation studies.
-
-
-Parameters
-----------
-body_name : str
-Name of the body
-
-Returns
--------
-LinkEndId
-A LinkEndId object representing the center of mass of a body
-
-Examples
---------
-.. code-block:: python
-
-    # Code Snippet to showcase the use of the body_origin_link_end_id
-    from tudatpy.numerical_simulation.estimation_setup import observation
-
-    # Input of body_origin_link_end_id are strings (name of bodies, or satellites, or ground stations, etc...)
-    receiver = "Earth"
-    transmitter = "Delfi-C3"
-
-    # Call and print observation.body_origin_link_end_id with the proper inputs (receiver, transmitter)
-    # a LinkEndId object is returned for both receiver and transmitter
-    print(observation.body_origin_link_end_id(receiver))
-    print(observation.body_origin_link_end_id(transmitter))
+ Function to create a link end identifier for the origin (typically center of mass) of a body.
+ Using this option will simulate the origin of a body transmitter, receiving, etc. the observation.
+ Although this is typically not physically realistic, it can be a useful approximation, in particular for simulation studies.
 
 
-)";
+ Parameters
+ ----------
+ body_name : str
+     Name of the body
+
+ Returns
+ -------
+ LinkEndId
+     A LinkEndId object representing the center of mass of a body
+
+ Examples
+ --------
+ .. code-block:: python
+
+     # Code Snippet to showcase the use of the body_origin_link_end_id
+     from tudatpy.estimation.observable_models_setup import links
+
+     # Input of body_origin_link_end_id are strings (name of bodies, or satellites, or ground stations, etc...)
+     receiver = "Earth"
+     transmitter = "Delfi-C3"
+
+     # Call and print links.body_origin_link_end_id with the proper inputs (receiver, transmitter)
+     # a LinkEndId object is returned for both receiver and transmitter
+     print(links.body_origin_link_end_id(receiver))
+     print(links.body_origin_link_end_id(transmitter))
+
+     )doc" );
 ```
 
 Notice that among the four fields, the Summary is the only one that doesn’t require a keyword to initialize. The other three fields are initialized using the following format:
@@ -168,8 +166,7 @@ Base classes have to be identified as such in the description. For instance, let
 Notice how the first line (short description) matches the first sentence of the extended description. 
 Also notice how the Examples field specifies the `.. code-block:: python` directive.
 ``` C++
-    } else if(name == "LightTimeConvergenceCriteria") {
-         return R"(
+    R"doc(    
 
         Base class for criteria of light time convergence.
 
@@ -192,7 +189,7 @@ Also notice how the Examples field specifies the `.. code-block:: python` direct
             print(light_time_convergence_settings)
 
 
-     )";
+       )doc" );
 ```
 #### Documenting a Derived Class
 
@@ -214,8 +211,7 @@ As an additional resource, we have assembled some templates to kickstart the wri
 
 ## Functions Template
 ``` C++
-    } else if(name == "<function_name>") {
-         return R"(
+    R"doc(  
 
         Function for ... (short description - first line of extended description)
         
@@ -239,13 +235,12 @@ As an additional resource, we have assembled some templates to kickstart the wri
         # Code Snippet to showcase the use of the <function_name> function
             <code_snippet>
 
-     )";
+     )doc" );
 ```
 
 ## Base Classes Template
 ``` C++
-    } else if(name == "<base_class_name>") {
-         return R"(
+    R"doc(  
 
         Base class for defining settings for ...
         
@@ -260,13 +255,12 @@ As an additional resource, we have assembled some templates to kickstart the wri
             # Code snippet to show the creation of a <base_class_name> object
             <code_snippet>
 
-     )";
+     )doc" );
 ```
 
 ## Derived Classes Template
 ``` C++
-    } else if(name == "<derived_class_name>") {
-         return R"(
+    R"doc(  
 
         Derived class for defining settings for ...
         
@@ -281,14 +275,13 @@ As an additional resource, we have assembled some templates to kickstart the wri
             # Code snippet to show the creation of a <derived_class_name> object
             <code_snippet>
 
-     )";
+     )doc" );
 ```
 
 ## Enumerations Template
 
 ``` C++
-    } else if(name == "<enumeration_name>") {
-         return R"(
+    R"doc(  
 
         Enumeration of available link end types.
         
@@ -298,5 +291,5 @@ As an additional resource, we have assembled some templates to kickstart the wri
 
             <code_snippet>
 
-     )";
+     )doc" );
 ```
