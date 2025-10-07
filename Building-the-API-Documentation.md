@@ -1,18 +1,9 @@
-In 2024, significant updates were made to the tudatpy API documentation generation system as part of a collaboration between the Tudat team and TU Delft’s [Digital Competence Centre](https://www.tudelft.nl/index.php?id=67120&L=1/). These updates introduced several key changes:
-* The functionality of `tudat-multidoc` was deprecated. It was used a single time to produce:
-    * `docstrings.h`: A file containing the docstrings for all tudatpy functions with a C++ backend.
-    * `*.rst files`: documentation source files used by Sphinx to generate HTML pages.
-* The generated `docstrings.h` and `*.rst` files are now committed directly to the tudatpy repository at the following locations:
-    * `tudatpy/tudatpy/kernel/docstrings.h`
-    * `tudatpy/docs/source/*.rst`
-* Sphinx has been set up to retrieve docstrings from a pre-built `tudatpy` package. On local systems, this package defaults to the build directory of `tudat-bundle`.
+Here we describe the procedure to add docstrings to the Tudatpy codebase and locally test and build the new docstrings. Formatting and guidelines for the docstrings themselves are provided on the [Guide: Docstrings for Tudatpy](Guide:-Writing-Docstrings-for-Tudatpy). Adding new docstrings to the API documentation requires modifications to two files:
 
-These changes mean that:
-* Docstring modifications for tudatpy functions with a C++ backend should now be made exclusively in `docstrings.h`
-* For Python-native functions, docstring updates can be performed directly within the function definitions, following standard Python conventions.
-* Docstrings are now embedded in all tudatpy builds by default, including the tudat-bundle build
-* The path to the pre-built tudatpy package used by Sphinx is configurable via `tudatpy/docs/source/conf.py`
+* The .cpp or .py source file of the function to be documented (where the docstrings are added)
+* The .rst file of the [corresponding module](https://github.com/tudat-team/tudatpy/tree/master/docs/tudatpy/source)
 
+The former defines the text of the entry, the latter adds the entry to the API documentation
 
 ## Add or modify docstrings for a Python function with C++ backend
 1. Locate the Python bindings for the C++ function in the tudatpy repository. Bindings are defined in `exposed_*.cpp` files.
