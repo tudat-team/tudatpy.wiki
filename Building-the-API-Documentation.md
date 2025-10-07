@@ -16,17 +16,16 @@ These changes mean that:
 
 ## Add or modify docstrings for an existing Python function with C++ backend
 1. Locate the Python bindings for the C++ function in the tudatpy repository. Bindings are defined in `exposed_*.cpp` files.
-2. Write the corresponding docstring entry (see [Guide: Docstrings for Tudatpy](Guide:-Docstrings-for-Tudatpy))
+2. Write the corresponding docstring entry in the C++ code (see [Guide: Docstrings for Tudatpy](Guide:-Writing-Docstrings-for-Tudatpy))
 3. Verify that the function is listed in the `.rst` file of the corresponding tudatpy module. `.rst` files are located in `tudatpy/docs/tudatpy/source`. If the function is not included in the file, add it following the syntax of other functions listed in the file.
-4. Build tudatpy and the API documentation locally to verify if the docstrings for the new function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
+4. Build tudatpy and the API documentation locally to verify if the docstrings for the new function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/Building-the-API-Documentation#build-the-tudatpy-api-documentation-locally) to do this.
 
 
 ## Add or modify docstrings for an existing Python-native function (no C++ backend)
 1. Open the tudatpy `.py` file where the function is defined.
-2. Add or modify the function's docstrings in the usual Python way, inside the function declaration.
-    * See [elements.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/elements.py) and [horizons_ephemeris.py](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/horizons_ephemeris.py) for examples.
-3. Verify that the function is listed in the `.rst` file of the corresponding tudatpy module. `.rst` files are located in `tudatpy/docs/source`. If the function is not included in the file, add it following the syntax of other functions listed in the file.
-4. Build tudatpy and the API documentation locally to verify the docstrings for the function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#build-the-tudatpy-api-documentation-locally) to do this.
+2. Add or modify the function's docstrings in the usual Python way, inside the function declaration (see [Guide: Docstrings for Tudatpy](Guide:-Writing-Docstrings-for-Tudatpy))
+3. Verify that the function is listed in the `.rst` file of the corresponding tudatpy module. `.rst` files are located in `tudatpy/docs/tudatpy/source`. If the function is not included in the file, add it following the syntax of other functions listed in the file.
+4. Build tudatpy and the API documentation locally to verify the docstrings for the function are working. Follow the steps in the section [build-the-tudatpy-api-documentation-locally](https://github.com/tudat-team/tudatpy/wiki/Building-the-API-Documentation#build-the-tudatpy-api-documentation-locally) to do this.
 
 
 ## Add docstrings for a new Python function with a C++ backend
