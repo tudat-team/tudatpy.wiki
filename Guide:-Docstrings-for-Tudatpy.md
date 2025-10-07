@@ -52,6 +52,10 @@ m.def( "body_origin_link_end_id",
 
      )doc" );
 
+
+This docstring is processed to generate the corresponding [*API documentation entry*](https://py.api.tudat.space/en/latest/estimation/observable_models_setup/links.html#tudatpy.estimation.observable_models_setup.links.body_origin_link_end_id) as well as the stubs 
+
+
 ```
 
 ## Why use docstrings? 
