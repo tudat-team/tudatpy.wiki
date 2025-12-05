@@ -116,8 +116,13 @@ git checkout -b feature/<BRANCH-NAME>
 A detailed plan for development supports code stability and long-term maintainability:
 - **Coding Standards:**  
     Adhere to TUDAT's coding conventions regarding file naming, namespace structure, and function styles. Refer to the [[Guide:-Coding-Guidelines]] for detailed rules.
+    
+- **Python Bindings:**  
+    When adding new C++ functionality that should be accessible from Python, consult the [[Guide:-Python-Bindings-Architecture]] for detailed instructions on creating pybind11 bindings, exposing classes and functions, and writing appropriate docstrings.
+
 - **Commit Often:**  
     Make small, logically grouped commits with clear, imperative messages (e.g., "Add improved aerodynamic model interface"). This practice aids in traceability and simplifies the review process.
+    
 - **Unit Tests:**  
     Every new feature or bug fix must include or update corresponding unit tests. Refer to the [[Guide:-Creating-Unit-Tests]] for comprehensive guidelines on writing tests in both C++ and Python, including:
     - Proper file naming and organization conventions
@@ -129,6 +134,7 @@ A detailed plan for development supports code stability and long-term maintainab
     - The expected "happy path" functionality
     - Edge cases and potential failure points
     - Error handling for invalid inputs
+    
 - **Build and Test Continuously:**  
     Always build the project and run tests locally to ensure your changes integrate without issues:
     ```bash
