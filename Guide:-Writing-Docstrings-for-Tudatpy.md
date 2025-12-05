@@ -73,7 +73,7 @@ More in general, it's always a good time to write docstrings! 😜
 
 ## Where to Write Docstrings?
 
-As for tudatpy, the source of docstrings is located in the same files where the C++ code is exposed to Python. For the example above, this is [*expose_links.cpp*](https://github.com/tudat-team/tudatpy/blob/develop/src/tudatpy/estimation/observable_models_setup/links/expose_links.cpp) 
+As for tudatpy, the source of docstrings is located in the same files where the C++ code is exposed to Python. For the example above, this is [*expose_links.cpp*](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/estimation/observable_models_setup/links/expose_links.cpp) 
 
 ## How to Write Docstrings?
 Adding docstrings to a function, class or enumeration within a given namespace becomes straightforward once you establish clear rules for writing them.
@@ -201,7 +201,7 @@ The corresponding base class should also be mentioned.
 Enumerations follow the same rules as [base and derived classes](#documenting-a-base-class) and should be clearly identified as such in the description.
 
 ### Constants
-Unlike the previously mentioned documentations, constants are not documented in the source code directly but rather in the `.rst` files. See [add-docstrings-for-a-constant-with-c-backend](https://github.com/tudat-team/tudatpy/wiki/2024-Updates-to-tudatpy-API-Documentation-Workflow#add-docstrings-for-a-constant-with-c-backend) or https://github.com/tudat-team/tudatpy/pull/240 for details.
+Unlike the previously mentioned documentations, constants are not documented in the source code directly but rather in the `.rst` files. See [add-docstrings-for-a-constant-with-c-backend](https://github.com/tudat-team/tudatpy/wiki/Building-the-API-Documentation#add-docstrings-for-a-constant-with-c-backend) or https://github.com/tudat-team/tudatpy/pull/240 for details.
 
 # Docstrings Templates
 As an additional resource, we have assembled some templates to kickstart the writing process of docstrings.

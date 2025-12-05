@@ -83,20 +83,20 @@ In this section, we outline the structured approach for coding, testing, and int
 ### 2.1. Forking and Branching
 Contributions should be isolated in separate branches to keep the main codebase stable. Follow these steps based on your role within the project:
 - **Fork the Repository:**  
-    If you are not part of the `tudat-team` organization, fork the repository:
-    1. Go to the [TUDAT GitHub repository](https://github.com/tudat-team/tudat).
-    2. Click the “Fork” button to create a copy under your GitHub account.
+    If you are not part of the `tudat-team` organization, fork the repository:
+    1. Go to the [Tudatpy GitHub repository](https://github.com/tudat-team/tudatpy).
+    2. Click the "Fork" button to create a copy under your GitHub account.
     3. Clone your fork locally:
         ```bash
-        git clone https://github.com/<your-username>/tudat.git
-        cd tudat
+        git clone https://github.com/<your-username>/tudatpy.git
+        cd tudatpy
         ```
-    4. Add the main repository as an **upstream** remote:
+    4. Add the main repository as an **upstream** remote:
         ```bash
-        git remote add upstream https://github.com/tudat-team/tudat.git
+        git remote add upstream https://github.com/tudat-team/tudatpy.git
         ```
 > [!NOTE]
->If you are a `tudat-team` member, you may branch directly in the main repository. However, even then, isolating your work in dedicated branches is highly encouraged.
+>If you are a `tudat-team` member, you may branch directly in the main repository. However, even then, isolating your work in dedicated branches is highly encouraged.
 ### 2.2. Branch Naming Conventions
 Maintain clear and descriptive branch names to ensure that every change can be easily traced back to its corresponding Issue:
 - **Feature Branches:**  
@@ -115,20 +115,27 @@ git checkout -b feature/<BRANCH-NAME>
 ### 2.3. Code Implementation and Testing
 A detailed plan for development supports code stability and long-term maintainability:
 - **Coding Standards:**  
-    Adhere to TUDAT’s coding conventions regarding file naming, namespace structure, and function styles. Refer to the [[codingGuidelines]] for detailed rules.
+    Adhere to TUDAT's coding conventions regarding file naming, namespace structure, and function styles. Refer to the [[Guide:-Coding-Guidelines]] for detailed rules.
 - **Commit Often:**  
-    Make small, logically grouped commits with clear, imperative messages (e.g., “Add improved aerodynamic model interface”). This practice aids in traceability and simplifies the review process.
+    Make small, logically grouped commits with clear, imperative messages (e.g., "Add improved aerodynamic model interface"). This practice aids in traceability and simplifies the review process.
 - **Unit Tests:**  
-    Every new feature or bug fix must include or update corresponding unit tests. Place test files in `tudat/tests`following the naming pattern (e.g., `unitTest<FeatureName>.cpp`), and cover:
-    - The expected “happy path” functionality.
-    - Edge cases and potential failure points.
+    Every new feature or bug fix must include or update corresponding unit tests. Refer to the [[Guide:-Creating-Unit-Tests]] for comprehensive guidelines on writing tests in both C++ and Python, including:
+    - Proper file naming and organization conventions
+    - Test structure and best practices
+    - Using the appropriate testing frameworks (Boost.Test for C++, pytest for Python)
+    - Common testing patterns and examples
+    
+    Tests should cover:
+    - The expected "happy path" functionality
+    - Edge cases and potential failure points
+    - Error handling for invalid inputs
 - **Build and Test Continuously:**  
     Always build the project and run tests locally to ensure your changes integrate without issues:
     ```bash
-    cd <build_directory>/tudat
+    cd build
     ctest
     ```
-    A successful test run (e.g., “100% tests passed”) confirms the stability of your changes.
+    A successful test run (e.g., "100% tests passed") confirms the stability of your changes. For more detailed testing options, see the [[Guide:-Creating-Unit-Tests#running-tests]] section.
 
 ---
 ## 3. Pull Requests & Reviews

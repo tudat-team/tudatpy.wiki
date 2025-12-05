@@ -1,5 +1,8 @@
 Tudat has been developed by many contributors over a number of years, and so minor variations in coding style may appear from time to time. By following the guidelines below, you help ensure that the codebase remains as consistent and readable as possible for everyone involved.
 
+> **_NOTE:_**  
+> The tudatpy repository now contains both the C++ core library (tudat) and the Python bindings. The C++ exposure modules in **tudatpy** may use slightly different naming conventions (e.g., `expose_*.cpp`) compared to the core library files, but should still follow the general principles outlined below.
+
 ---
 1. File and Directory Names
 

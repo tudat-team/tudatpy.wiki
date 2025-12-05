@@ -20,7 +20,7 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 > The CMake configuration option `CMAKE_BUILD_TYPE` will be determined by the the build profile's `Build type` entry.
 > A `Release` configuration will suppress a significant amount of harmless warnings during compilation. Currently,
 > with the move to a later version of boost, some warnings have cropped up that have either not been fixed in the
-> source code, or have not been suppressed via `tudat/cmake_modules/compiler.cmake`.
+> source code, or have not been suppressed via **compiler.cmake**.
 
 7. Add the CMake configuration to the `CLion > Settings > Build, Execution, Deployment > CMake > CMake options` text box:
 
@@ -56,7 +56,7 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 4. **Make/Ninja** installed based on your operating system for build generation.
 
 #### Steps to Configure VSCode
-1. **Create the `CMakePresets.json` file** in the root directory of your project. Use the following template with necessary adjustments (adjustments to be made are indicated by a "<---- CHANGE THIS" comment on each relevant line):
+1. **Use or modify the existing `CMakePresets.json` file** in the root directory of your project. The tudatpy repository already includes this file with pre-configured presets. You can customize it based on your needs. The key settings to adjust are (indicated by a "<---- CHANGE THIS" comment):
 
 ```other
 {
