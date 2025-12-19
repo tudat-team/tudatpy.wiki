@@ -51,11 +51,7 @@ Well-constructed Issues help maintain transparency and ensure all contributions 
         <!-- Include any other relevant context or attach screenshots. -->
         ```
 2. **Assign Required Label**
-	Every issue **must have exactly one label** from each of the following categories:
-	- **Priority**:
-	    - `priority: high` – Time-sensitive or crucial.
-	    - `priority: medium` – Important but not urgent.
-	    - `priority: low` – Nice to have or long-term consideration.
+	Every issue **must have exactly one label** from the following category:
 	- **Type**:
 	    - `type: feature` – New feature or request.
 	    - `type: enhancement` – Improvements to existing functionality.
@@ -65,11 +61,13 @@ Well-constructed Issues help maintain transparency and ensure all contributions 
 3. **Add the Issue to the Project Board**
 	- Click **Projects** in the issue sidebar.
 	- Add the issue to the **Tudat development board**.
-	- Select the **To start** status (or the most relevant for the opened issue)
+	- The issue is automatically placed in **No status**.
+	- If applicable, move it to **Any time** (nice-to-have, not urgent) or **Next up** (high priority).
 4. **Keep the Issue Updated**
 	- As the issue progresses, update the description with implementation notes or decisions.
 	- Link relevant pull requests by mentioning the issue number in PR descriptions (e.g., `Closes #42`).
 	- When the issue status changes update it to:
+	    - **Next up** when it is ready to be picked up next.
 	    - **In progress** once work begins.
 	    - **Pull request** when a PR is opened.
 	    - **Completed** once merged/resolved.
@@ -202,10 +200,10 @@ This final phase underscores the importance of maintaining continuous team colla
 - **Regular Updates:**  
     Hold brief sync meetings or share asynchronous chat updates to discuss progress, address blockers, and plan next tasks. Utilize the project board as a visual guide to steer and enrich these discussions.
 - **Update the Issue:**  
-    As the issue progresses, keep its description updated with notes or decisions, link related pull requests using the issue number, and update the status label to reflect its current stage—**in progress**, **PR**, **completed**, or **cancelled** with justification.
+    As the issue progresses, keep its description updated with notes or decisions, link related pull requests using the issue number, and update the status label to reflect its current stage—**Next up**, **in progress**, **PR**, **completed**, or **cancelled** with justification.
 - **Triage Incoming Issues:**  
-    Periodically review new Issues to ensure they are accurately categorized and prioritized.
-    - Label each Issue appropriately, assign priorities, and link them to the project board to maintain visibility.
+    Periodically review new Issues to ensure they are accurately categorized.
+    - Label each Issue appropriately and link them to the project board to maintain visibility.
     - Promptly close duplicate or outdated Issues to keep the board uncluttered.
 
 By dedicating time to ongoing collaboration and active board maintenance, the team fosters a responsive environment that can quickly adapt to changes and maintain a clear overview of project 
