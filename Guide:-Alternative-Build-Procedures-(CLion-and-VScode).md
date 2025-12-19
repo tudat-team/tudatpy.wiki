@@ -1,9 +1,23 @@
+# Guide: Alternative Build Procedures (CLion and VScode)
+
+## Purpose
+To provide setup instructions for popular IDEs.
+
+## Prerequisites
+- CMake installed.
+- Conda environment configured.
+
+## Scope
+Covers CLion and VSCode configuration. For standard command-line builds, see the repository README.
+
+---
+
 ## Objective
 While instructions to build Tudatpy in a standard way (**recommended**) are found in the README file of the Tudatpy repository, some users might need (or prefer to have) alternative ways to build it. Within this wiki, we show how to do that with two IDEs: CLion and VScode.
 
 ### Alternative Build Procedure: CLion
 
-> **Note**
+> [!NOTE]
 > - [**Windows Users ∩ CLion Users**] In CLion, be sure to set WSL as your Toolchain
 > in `File>Settings>Build, Execution, Deployment>Toolchains`.
 > - [**CLion Users**] In CLion, the convention to set CMake arguments
@@ -11,12 +25,12 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 
 5. Open CLion, create a new project from `File > New Project` and select the directory where your project is located (e.g. `/Users/<your_username>/CLionProjects/tudatpy`).
 
-> **Note** \
+> [!NOTE]
 > To avoid issues with CLion, the directory of the project should correspond exactly to the cloned directory named  `tudatpy`!
 
 6. Create a build profile in `File > Settings > Build, Execution, Deployment > CMake`. A build profile is a set of configuration settings you can use to build your application on a particular platform.
 
-> **Note** \
+> [!NOTE]
 > The CMake configuration option `CMAKE_BUILD_TYPE` will be determined by the the build profile's `Build type` entry.
 > A `Release` configuration will suppress a significant amount of harmless warnings during compilation. Currently,
 > with the move to a later version of boost, some warnings have cropped up that have either not been fixed in the
@@ -30,7 +44,7 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 -DBoost_NO_BOOST_CMAKE=ON  
 ```
 
->**Note**
+> [!NOTE]
 >
 > - The `CONDA_PREFIX` may be determined by activating the environment installed in step 4 and printing its value:
 >```other
@@ -137,7 +151,15 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 ```
 
 > [!NOTE] 
-> **CMAKE_PREFIX_PATH**: `CMAKE_PREFIX_PATH` is the same as `CMAKE_INSTALL_PREFIX` and it is the same path as the <CONDA PREFIX PATH> defined above.  if you are unsure, type `conda activate tudat-bundle && echo $CONDA_PREFIX` in the terminal to get the right path. Defining it properly critical to ensure CMake can find the necessary libraries and dependencies.
+> **CMAKE_PREFIX_PATH vs CMAKE_INSTALL_PREFIX**
+>
+> - **CMAKE_PREFIX_PATH**: a list of prefixes CMake searches to find packages (e.g., your conda env).  
+> - **CMAKE_INSTALL_PREFIX**: where `cmake --install` will install artifacts (often the conda env for local dev, but not required to match).
+>
+> To get your conda prefix:
+> ```bash
+> conda activate tudat-bundle && echo $CONDA_PREFIX
+> ```
 > - **Generator**: Depending on your OS, the generator should be:
 >	- `"Unix Makefiles"` for **macOS** and **Linux**.
 >	- `"Ninja"` for **Windows** (if Ninja is installed).
@@ -169,5 +191,3 @@ While instructions to build Tudatpy in a standard way (**recommended**) are foun
 
 - **CMake Errors**: If CMake cannot find dependencies, check that the `CMAKE_PREFIX_PATH` and `CMAKE_INSTALL_PREFIX` are set correctly in the `CMakePresets.json` file.
 - **Wrong Generator**: If the build fails due to an unsupported generator, change the `"generator"` field in the preset to match your OS and toolchain.
-
-That's all for this wiki. Have a nice coding!

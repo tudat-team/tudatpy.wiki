@@ -1,6 +1,19 @@
+# Guide: Coding Guidelines
+
+## Purpose
+To ensure code consistency and readability across the project.
+
+## Prerequisites
+- Basic C++ knowledge.
+
+## Scope
+Covers naming conventions, file structure, and formatting tools (`clang-format`).
+
+---
+
 Tudat has been developed by many contributors over a number of years, and so minor variations in coding style may appear from time to time. By following the guidelines below, you help ensure that the codebase remains as consistent and readable as possible for everyone involved.
 
-> **_NOTE:_**  
+> [!NOTE]
 > The tudatpy repository now contains both the C++ core library (tudat) and the Python bindings. The C++ exposure modules in **tudatpy** may use slightly different naming conventions (e.g., `expose_*.cpp`) compared to the core library files, but should still follow the general principles outlined below.
 
 ---
@@ -155,6 +168,9 @@ If you’re using Visual Studio Code, you can automate code formatting:
 2. Open your project’s **Settings** (File > Preferences > Settings).
 3. Search for `Clang-Format` and set the path to your `.clang-format` file.
 4. Enable **Format on Save** by setting `"editor.formatOnSave": true` in your `settings.json`.
+
+For a complete guide on configuring VSCode for Tudatpy development, see [Guide: Alternative Build Procedures (CLion and VScode)](Guide:-Alternative-Build-Procedures-(CLion-and-VScode).md).
+
 #### 4. Checking Format Without Applying
 To preview formatting changes without modifying files, run:
 ```bash

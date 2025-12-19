@@ -1,3 +1,16 @@
+# Workflow: Nightly Bump Version
+
+## Purpose
+To document the automated process for nightly version bumps and releases.
+
+## Prerequisites
+- Access to GitHub Actions and repository secrets (for maintainers).
+
+## Scope
+Covers the GitHub Actions workflow logic and triggers.
+
+---
+
 This page describes the [Nightly bump version workflow](https://github.com/tudat-team/tudatpy/blob/master/.github/workflows/bump_dev_version_nightly.yml) implemented for the tudatpy repository to automate the process of bumping the dev version number and releasing a new tudatpy dev conda package. 
 
 ### Workflow execution sequence

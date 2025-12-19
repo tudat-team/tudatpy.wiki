@@ -1,4 +1,16 @@
-# Guide: Python Bindings Architecture
+# Architecture: Python Bindings
+
+## Purpose
+To explain the mechanism of exposing C++ functionality to Python via pybind11.
+
+## Prerequisites
+- C++ and Python proficiency.
+- Familiarity with [Architecture: Software](Architecture - Software.md).
+
+## Scope
+Covers directory structure, binding flow, and pybind11 patterns.
+
+---
 
 This guide explains how tudatpy exposes C++ functionality to Python using pybind11, combining both C++-native and Python-native code to create a seamless Python interface for the Tudat astrodynamics library.
 
@@ -261,96 +273,6 @@ py::enum_<AvailableAcceleration>(m, "AvailableAcceleration",
     .export_values();
 ```
 
-### Adding Docstrings
-
-#### Function Docstrings (NumPy Style)
-
-```cpp
-m.def("compute_shadow_function",
-      &tmg::computeShadowFunction,
-      py::arg("occulted_body_position"),
-      py::arg("occulted_body_radius"),
-      py::arg("occulting_body_position"),
-      py::arg("occulting_body_radius"),
-      py::arg("satellite_position"),
-      R"doc(
-Compute the shadow function.
-
-Returns the value of the shadow function. Returns 0 if the satellite is in umbra, 
-1 if fully exposed, and a value between 0 and 1 if in penumbra or antumbra.
-
-Parameters
-----------
-occulted_body_position : numpy.ndarray
-    Cartesian coordinates of the occulted body (e.g., Sun).
-occulted_body_radius : float
-    Mean radius of the occulted body.
-occulting_body_position : numpy.ndarray
-    Cartesian coordinates of the occulting body (e.g., Earth).
-occulting_body_radius : float
-    Mean radius of the occulting body.
-satellite_position : numpy.ndarray
-    Cartesian coordinates of the satellite.
-
-Returns
--------
-float
-    Shadow function value between 0 (umbra) and 1 (fully exposed).
-
-Examples
---------
-.. code-block:: python
-
-    import numpy as np
-    from tudatpy.astro.fundamentals import compute_shadow_function
-    
-    sun_position = np.array([0, 0, 0])
-    earth_position = np.array([1.5e11, 0, 0])
-    satellite_position = np.array([1.5e11 + 6.7e6, 0, 0])
-    
-    shadow = compute_shadow_function(
-        sun_position, 6.96e8,
-        earth_position, 6.371e6,
-        satellite_position
-    )
-)doc");
-```
-
-#### Class Docstrings
-
-```cpp
-py::class_<BodyShapeModel, std::shared_ptr<BodyShapeModel>>(
-    m, "BodyShapeModel",
-    R"doc(
-Base class for body shape models.
-
-Base class for shape models for celestial bodies, such as spheres, ellipsoids,
-or polyhedrons. Used to calculate altitude above the surface or determine 
-local radius.
-
-See Also
---------
-SphericalBodyShapeModel : Spherical shape approximation
-OblateSpheroidBodyShapeModel : Flattened sphere approximation
-PolyhedronBodyShapeModel : High-fidelity polyhedral shape
-)doc")
-    .def("get_altitude", &BodyShapeModel::getAltitude,
-         py::arg("body_fixed_position"),
-         R"doc(
-Calculate altitude above the shape.
-
-Parameters
-----------
-body_fixed_position : numpy.ndarray
-    Cartesian position in body-fixed frame.
-
-Returns
--------
-float
-    Altitude above the body surface.
-)doc");
-```
-
 ---
 
 ## Complete Binding Example
@@ -479,18 +401,9 @@ def python_helper(arg):
 
 ## Best Practices
 
-### 1. Use Raw String Literals for Docstrings
+For specific docstring formatting rules and standards, refer to [Guide: Writing Docstrings for Tudatpy](Guide:-Writing-Docstrings-for-Tudatpy.md).
 
-Always use `R"doc(...)doc"` for multi-line docstrings to avoid escaping issues:
-
-```cpp
-R"doc(
-Multi-line docstring
-with special characters: \n, ", etc.
-)doc"
-```
-
-### 2. Always Specify Argument Names
+### 1. Always Specify Argument Names
 
 ```cpp
 // Good
@@ -500,22 +413,7 @@ m.def("function", &func, py::arg("param1"), py::arg("param2"));
 m.def("function", &func);  // Arguments unnamed in Python
 ```
 
-### 3. Provide Type Hints via Docstrings
-
-Since pybind11 doesn't auto-generate type stubs, include types in docstrings:
-
-```cpp
-R"doc(
-Parameters
-----------
-position : numpy.ndarray
-    3D position vector.
-time : float
-    Time in seconds.
-)doc"
-```
-
-### 4. Use Shared Pointers for Classes
+### 2. Use Shared Pointers for Classes
 
 ```cpp
 py::class_<MyClass, std::shared_ptr<MyClass>>(m, "MyClass")
@@ -523,7 +421,7 @@ py::class_<MyClass, std::shared_ptr<MyClass>>(m, "MyClass")
 
 This ensures proper memory management when objects are shared between C++ and Python.
 
-### 5. Template Instantiation
+### 3. Template Instantiation
 
 Explicitly instantiate templates for the types you need:
 
@@ -539,7 +437,7 @@ m.def("convert_elements_long_double",
       ...);
 ```
 
-### 6. Handle Exceptions
+### 4. Handle Exceptions
 
 Pybind11 automatically translates C++ exceptions to Python, but you can customize:
 
@@ -639,6 +537,6 @@ By following these patterns and best practices, you can effectively expose C++ f
 ## Further Reading
 
 - [Pybind11 Documentation](https://pybind11.readthedocs.io/)
-- [Guide: Writing Docstrings for Tudatpy](Guide:-Writing-Docstrings-for-Tudatpy.md)
-- [Guide: Coding Guidelines](Guide:-Coding-Guidelines.md)
-- [Building the API Documentation](Building-the-API-Documentation.md)
+- [Guide: Writing Docstrings for Tudatpy](Guide - Writing Docstrings for Tudatpy.md)
+- [Guide: Coding Guidelines](Guide - Coding Guidelines.md)
+- [Guide: Building the API Documentation](Guide - Building the API Documentation.md)

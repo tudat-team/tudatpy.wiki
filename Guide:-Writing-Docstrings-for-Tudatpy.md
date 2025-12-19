@@ -1,14 +1,27 @@
-This guide first explains what docstrings are, followed by why, when, where, and especially **how to write them for TudatPy**.
-You will also find [ad-hoc docstrings templates](#docstrings-templates) to get you started!
+# Guide: Writing Docstrings for Tudatpy
 
-> **_NOTE:_**  
+## Purpose
+To define the standard format and content for API documentation strings.
+
+## Prerequisites
+- Understanding of [Architecture: Python Bindings](Architecture - Python Bindings.md).
+
+## Scope
+Covers `numpydoc` style, templates for functions/classes, and where to place docstrings. Does **not** cover the build process (see [Guide: Building the API Documentation](Guide - Building the API Documentation.md)).
+
+---
+
+This guide first explains what docstrings are, followed by why, when, where, and especially **how to write them for TudatPy**.
+You will also find [ad-hoc docstrings templates](#docstrings-templates).
+
+> [!NOTE]
 > Before diving into this guide, you should be familiar with the page: [Exposing C++ to Python](https://tudat-developer.readthedocs.io/en/latest/primer/software/exposing_cpp.html#exposing-c-to-python).
 
 ## What are docstrings?
 Docstrings are special comments in your code that explain what it does and how to use it. In Tudatpy, we use these docstrings to generate both our [*API documentation*](https://py.api.tudat.space/en/latest/) and our stubs that are used by an IDE for autocompletion \
 In **C++**, docstrings are written using **raw string literals** (`R"(...)`). In **python**, they are written using **triple quotes** (`"""`). Since most Tudatpy functionality is implemented in C++ and exposed to Python using pybind11, most docstrings are added to the C++ source code. \
 Just as an example, here is the actual tudatpy exposure and docstring for the function `body_origin_link_end_id()` of the `estimation_setup.observable_models_setup.links` module. \
-For context: this function enables the creation of a link identifier (e.g., receiver, transmitter, etc.) for a specified body. However, this should already be evident from the docstring. 😉
+For context: this function enables the creation of a link identifier (e.g., receiver, transmitter, etc.) for a specified body.
 
 ``` C++
 
@@ -69,8 +82,6 @@ This docstring is processed to generate the corresponding [*API documentation en
 - When adding a new functionality
 - Whenever you make use of an undocumented functionality 
 
-More in general, it's always a good time to write docstrings! 😜 
-
 ## Where to Write Docstrings?
 
 As for tudatpy, the source of docstrings is located in the same files where the C++ code is exposed to Python. For the example above, this is [*expose_links.cpp*](https://github.com/tudat-team/tudatpy/blob/develop/tudatpy/estimation/observable_models_setup/links/expose_links.cpp) 
@@ -87,10 +98,10 @@ While the [numpydoc list of available fields](https://numpydoc.readthedocs.io/en
 3. Returns - description of the returned values and their respective types.
 4. Examples -  this field is meant to illustrate usage through a small, working and commented **code snippet**.
 
-> **_NOTE:_**  
-> Although optional, including the **Examples** section is highly encouraged. Developers should take responsibility for omitting it! 😜
+> [!NOTE]
+> Although optional, including the **Examples** section is highly encouraged.
 
-One example is often more valuable than words, so let's take a look (again!) at the docstrings for the `body_origin_link_end_id()` function of the `observation` module.
+One example is often more valuable than words, so let's examine the docstrings for the `body_origin_link_end_id()` function of the `observation` module.
 
 ``` C++
     R"doc(
@@ -153,8 +164,8 @@ We focus on just two fields:
 1. Summary - a few sentences giving an extended description
 2. Examples -  this field is meant to illustrate usage
 
-> **_NOTE:_**  
-> Although optional, including the **Examples** section is highly encouraged. Developers should take responsibility for omitting it! 😜
+> [!NOTE]
+> Although optional, including the **Examples** section is highly encouraged.
 
 We distinguish between **base classes** and **derived classes**.
 
@@ -200,13 +211,50 @@ The corresponding base class should also be mentioned.
 ### Enumerations
 Enumerations follow the same rules as [base and derived classes](#documenting-a-base-class) and should be clearly identified as such in the description.
 
-### Constants
-Unlike the previously mentioned documentations, constants are not documented in the source code directly but rather in the `.rst` files. See [add-docstrings-for-a-constant-with-c-backend](https://github.com/tudat-team/tudatpy/wiki/Building-the-API-Documentation#add-docstrings-for-a-constant-with-c-backend) or https://github.com/tudat-team/tudatpy/pull/240 for details.
+### Documenting Constants
+Different from the previous exposure methods, constants are not documented in the C++ or Python source code directly, but are documented in the corresponding `.rst` file.
+Since constants are exposed as module attributes, they cannot be assigned a docstring with pybind11 natively. Instead, the automatically generated docstring from autodoc is overwritten with a custom docstring (see https://github.com/tudat-team/tudatpy/pull/240 for details).
+
+To add or modify a constants docstring, go to the **source/constants.rst** file, add the to-be-documented constant using the `.. autodata::` directive and add the docstring as such:
+
+```rst
+.. autodata:: tudatpy.constants.SEA_LEVEL_GRAVITATIONAL_ACCELERATION
+    
+    Standard gravitational acceleration at sea-level.
+    
+```
+The constants type will be automatically inferred from the variable type and prepended to the docstring using the [process_constants_docstring](https://github.com/tudat-team/tudatpy/blob/develop/source/conf.py#L95) function.
+
+## Best Practices
+
+### Use Raw String Literals for Docstrings
+Always use `R"doc(...)doc"` for multi-line docstrings to avoid escaping issues:
+
+```cpp
+R"doc(
+Multi-line docstring
+with special characters: \n, ", etc.
+)doc"
+```
+
+### Provide Type Hints via Docstrings
+Since pybind11 doesn't auto-generate type stubs, include types in docstrings:
+
+```cpp
+R"doc(
+Parameters
+----------
+position : numpy.ndarray
+    3D position vector.
+time : float
+    Time in seconds.
+)doc"
+```
 
 # Docstrings Templates
 As an additional resource, we have assembled some templates to kickstart the writing process of docstrings.
 
-> **_NOTE:_**  
+> [!NOTE]
 > All templates assume you are already in the namespace and you have already defined the `get_docstring()` function defined in the [namespaces section](#namespaces).
 
 

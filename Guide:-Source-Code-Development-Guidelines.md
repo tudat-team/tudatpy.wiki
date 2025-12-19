@@ -1,3 +1,17 @@
+# Guide: Source Code Development Guidelines
+
+## Purpose
+To outline the end-to-end workflow for contributing code to Tudatpy, from planning to merging.
+
+## Prerequisites
+- Basic familiarity with Git and GitHub.
+- A local development environment set up (see README).
+
+## Scope
+This guide covers the process of communication, branching, and PRs. It does **not** cover specific coding style rules (see [Guide: Coding Guidelines](Guide - Coding Guidelines.md)).
+
+---
+
 Whether you are adding a new feature, fixing a bug, or enhancing documentation, following a structured workflow ensures that contributions are easily reviewable, maintainable, and seamlessly integrated into the codebase. These guidelines describe the practices and procedures used by the _TUDAT-team_ and align with industry-standard workflows supported by GitHub Projects, Issues, and Pull Requests.
 
 ---
@@ -113,33 +127,24 @@ git checkout -b feature/<BRANCH-NAME>
 ### 2.3. Code Implementation and Testing
 A detailed plan for development supports code stability and long-term maintainability:
 - **Coding Standards:**  
-    Adhere to TUDAT's coding conventions regarding file naming, namespace structure, and function styles. Refer to the [[Guide:-Coding-Guidelines]] for detailed rules.
+    Adhere to TUDAT's coding conventions regarding file naming, namespace structure, and function styles. Refer to the [Guide: Coding Guidelines](Guide - Coding Guidelines.md) for detailed rules.
     
 - **Python Bindings:**  
-    When adding new C++ functionality that should be accessible from Python, consult the [[Guide:-Python-Bindings-Architecture]] for detailed instructions on creating pybind11 bindings, exposing classes and functions, and writing appropriate docstrings.
+    When adding new C++ functionality that should be accessible from Python, consult the [Architecture: Python Bindings](Architecture - Python Bindings.md).
 
 - **Commit Often:**  
     Make small, logically grouped commits with clear, imperative messages (e.g., "Add improved aerodynamic model interface"). This practice aids in traceability and simplifies the review process.
     
 - **Unit Tests:**  
-    Every new feature or bug fix must include or update corresponding unit tests. Refer to the [[Guide:-Creating-Unit-Tests]] for comprehensive guidelines on writing tests in both C++ and Python, including:
-    - Proper file naming and organization conventions
-    - Test structure and best practices
-    - Using the appropriate testing frameworks (Boost.Test for C++, pytest for Python)
-    - Common testing patterns and examples
-    
-    Tests should cover:
-    - The expected "happy path" functionality
-    - Edge cases and potential failure points
-    - Error handling for invalid inputs
+    Every new feature or bug fix must include or update corresponding unit tests.  
+    Follow [Guide: Creating Unit Tests](Guide - Creating Unit Tests.md) for:
+    - test organization and naming
+    - Boost.Test (C++) and pytest (Python) conventions
+    - how to run tests locally and in CI
     
 - **Build and Test Continuously:**  
-    Always build the project and run tests locally to ensure your changes integrate without issues:
-    ```bash
-    cd build
-    ctest
-    ```
-    A successful test run (e.g., "100% tests passed") confirms the stability of your changes. For more detailed testing options, see the [[Guide:-Creating-Unit-Tests#running-tests]] section.
+    Run the relevant subset locally during development. For detailed instructions on running tests via CTest or Python directly, refer to [Guide: Creating Unit Tests - Running Tests](Guide:-Creating-Unit-Tests.md#3-running-tests).
+    A successful test run (e.g., "100% tests passed") confirms the stability of your changes.
 
 ---
 ## 3. Pull Requests & Reviews

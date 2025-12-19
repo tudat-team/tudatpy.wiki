@@ -1,5 +1,17 @@
 # Guide: Creating Unit Tests
 
+## Purpose
+To establish conventions and best practices for writing robust unit tests in C++ and Python.
+
+## Prerequisites
+- A built version of Tudatpy.
+- Familiarity with the feature you are testing.
+
+## Scope
+Covers file naming, directory structure, and framework specifics (Boost.Test, pytest).
+
+---
+
 Unit tests are essential for maintaining code quality and ensuring that new features work correctly without breaking existing functionality. This guide outlines the conventions and best practices for writing unit tests in the tudatpy project, covering both C++ and Python tests.
 
 ---
@@ -656,7 +668,7 @@ def test_keplerian_to_cartesian_conversion():
     ])
     
     # Convert to Cartesian
-    cartesian_state = element_conversion.keplerian_to_cartesian_elementwise(
+    cartesian_state = element_conversion.keplerian_to_cartesian(
         keplerian_elements, gravitational_parameter
     )
     

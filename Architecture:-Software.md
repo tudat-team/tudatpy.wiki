@@ -1,3 +1,16 @@
+# Architecture: Software
+
+## Purpose
+To detail the core design principles of the Tudat C++ library.
+
+## Prerequisites
+- Strong understanding of astrodynamics concepts.
+
+## Scope
+Covers propagation architecture, settings framework, and simulation workflow.
+
+---
+
 Welcome to the Tudat software architecture guide. This wiki is intended for developers who wish to understand the core design principles and patterns that govern the entire library.
 
 At its heart, Tudat is built on a foundational philosophy: a clear separation between configuration (the "preparers") and execution (the "doers"). This architectural pattern is a cornerstone of Tudat's flexibility. It allows you to define complex models and processes with clarity using a comprehensive suite of settings objects, without needing to modify the underlying computational engines that perform the work.
