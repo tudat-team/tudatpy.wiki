@@ -1,4 +1,4 @@
-# # How to make a call graph corresponding to your Python run
+# # Guide: Make the call graph corresponding to your Python script
 
 To create a call graph, corresponding to your Python script, that deploys Tudatpy, you can use any Tudatpy branch.
 You only need to add `-g` at [the right place in CMakeLists.tx](https://github.com/tudat-team/tudatpy/blob/909de22702cecd6261238b5fc266097a3175fadd/CMakeLists.txt#L325), i.e.
