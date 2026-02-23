@@ -1,0 +1,33 @@
+# # Guide for making a call graph corresponding to your Python run
+
+To create a call graph, corresponding to your Python script, that deploys Tudatpy, you can use any Tudatpy branch.
+You only need to add `-g` at [the right place in CMakeLists.tx](https://github.com/tudat-team/tudatpy/blob/909de22702cecd6261238b5fc266097a3175fadd/CMakeLists.txt#L325), i.e.
+```
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -I\"${Boost_INCLUDE_DIRS}\"")
+```
+will become
+```
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -I\"${Boost_INCLUDE_DIRS}\"")
+```
+`-g`produces debugging information in the operating system's native format, which the perf sampling profiler uses. 
+Apparently, `-pg`, which [generates extra code for profiling](https://www.thegeekstuff.com/2012/08/gprof-tutorial/) works equally well to produce a call graph using perf.
+
+Secondly, one needs to [add tudatpy as a dependency the environment.yaml](https://github.com/tudat-team/tudatpy/blob/5d8267db50f2314f72bb40b79d2cb98ec25f22f5/environment.yaml#L7) in order to run the Python script
+
+The final steps are relatively straightforward but require, besides `conda`, the presence of the `perf`, `dot` and `gprof2dot` executables in your PATH:
+* `perf` is best installed through the package manager of your operating system.
+* `dot` can be installed though conda or pip as part of the `graphviz` package, e.g. `pip install graphviz`.
+* `gprof2dot` can also be installed through conda or pip, e.g. `conda install gprof2dot`.
+
+```
+conda env create -f environment.yaml
+conda activate tudatpy-with-debug-symbols-or-whatever-name-you-have-chosen-for-this-conda-env
+perf record -F 1000 -g --call-graph dwarf,16384 python Python-script-that-deploys-tudatpy-libraries.py
+perf script > out.perf
+gprof2dot -f perf out.perf > graph.dot
+dot -Tsvg graph.dot > callgraph.svg
+firefox callgraph.svg
+```
+
+You should now see the call graph in a browser tab. 
+Note that this call graph may be quite wide, which requires extensive scrolling.
