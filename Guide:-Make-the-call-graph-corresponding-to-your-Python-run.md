@@ -31,3 +31,5 @@ firefox callgraph.svg
 
 You should now see the call graph in a browser tab. 
 Note that this call graph may be quite wide, which requires extensive scrolling.
+[Here](https://github.com/user-attachments/assets/2db3a2df-0d06-49a4-8888-9c86672d1e47) is an example of a call graph from running
+[this script](https://github.com/user-attachments/files/25934425/Covariance_Propagation.py).
