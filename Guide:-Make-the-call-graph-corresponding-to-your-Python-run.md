@@ -2,7 +2,7 @@
 
 To create a call graph, corresponding to your Python script, that deploys TudatPy, you can use any tudatpy branch, but building TudatPy has to be done slightly differently.
 
-First, one needs to [add tudatpy as a dependency the environment.yaml](https://github.com/tudat-team/tudatpy/blob/5d8267db50f2314f72bb40b79d2cb98ec25f22f5/environment.yaml#L7) in order to run the Python script
+First, one needs to [add tudatpy as a dependency the environment.yaml](https://github.com/tudat-team/tudatpy/blob/5d8267db50f2314f72bb40b79d2cb98ec25f22f5/environment.yaml#L7). This setting is required in order to run the Python script underlying the call graph, see below.
 
 Secondly, one needs to build the TudatPy kernel, after one has created and activated the Conda environment.
 The simplest way is by issuing this command:
