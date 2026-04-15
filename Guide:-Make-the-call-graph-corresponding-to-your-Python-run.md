@@ -6,7 +6,7 @@ The simplest way is to build the TudatPy kernel, after you have created and acti
 python build.py --build-type Debug
 ```
 
-Alternatively, and slightly more involved, one can add `-g` at [the right place in CMakeLists.txt](https://github.com/tudat-team/tudatpy/blob/909de22702cecd6261238b5fc266097a3175fadd/CMakeLists.txt#L325), i.e.
+Alternatively, a slightly more involved approach is to add `-g` at [the right place in CMakeLists.txt](https://github.com/tudat-team/tudatpy/blob/909de22702cecd6261238b5fc266097a3175fadd/CMakeLists.txt#L325), i.e.
 ```
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -I\"${Boost_INCLUDE_DIRS}\"")
 ```
