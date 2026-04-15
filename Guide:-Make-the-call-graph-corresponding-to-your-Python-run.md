@@ -1,7 +1,11 @@
 # Guide: Make the call graph corresponding to your Python run
 
 To create a call graph, corresponding to your Python script, that deploys TudatPy, you can use any tudatpy branch, but building TudatPy has to be done slightly differently.
-The simplest way is to build the TudatPy kernel, after you have created and activated the Conda environment, through 
+
+First, one needs to [add tudatpy as a dependency the environment.yaml](https://github.com/tudat-team/tudatpy/blob/5d8267db50f2314f72bb40b79d2cb98ec25f22f5/environment.yaml#L7) in order to run the Python script
+
+Secondly, one needs to build the TudatPy kernel, after one has created and activated the Conda environment.
+The simplest way is by issuing this command:
 ```
 python build.py --build-type Debug
 ```
@@ -17,9 +21,7 @@ will become
 `-g`produces debugging information in the operating system's native format, which the perf sampling profiler uses. 
 Apparently, `-pg`, which [generates extra code for profiling](https://www.thegeekstuff.com/2012/08/gprof-tutorial/) works equally well to produce a call graph using perf.
 
-Secondly, one needs to [add tudatpy as a dependency the environment.yaml](https://github.com/tudat-team/tudatpy/blob/5d8267db50f2314f72bb40b79d2cb98ec25f22f5/environment.yaml#L7) in order to run the Python script
-
-The final steps are relatively straightforward but require, besides `conda`, the presence of the `perf`, `dot` and `gprof2dot` executables in your PATH:
+The final steps are relatively straightforward but require, besides the presence of the `perf`, `dot` and `gprof2dot` executables in your PATH:
 * `perf` is best installed through the package manager of your operating system.
 * `dot` can be installed though conda or pip as part of the `graphviz` package, e.g. `pip install graphviz`.
 * `gprof2dot` can also be installed through conda or pip, e.g. `conda install gprof2dot`.
