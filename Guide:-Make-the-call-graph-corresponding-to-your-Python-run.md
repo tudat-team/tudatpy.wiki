@@ -1,6 +1,6 @@
 # Guide: Make the call graph corresponding to your Python run
 
-To create a call graph, corresponding to your Python script, that deploys TudatPy, you can use any Tudatpy branch, but building TudatPy has to be done slightly differently.
+To create a call graph, corresponding to your Python script, that deploys TudatPy, you can use any tudatpy branch, but building TudatPy has to be done slightly differently.
 The simplest way is to build the TudatPy kernel, after you have created and activated the Conda environment, through 
 ```
 python build.py --build-type Debug
