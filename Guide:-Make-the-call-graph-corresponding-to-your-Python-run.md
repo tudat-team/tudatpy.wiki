@@ -1,7 +1,12 @@
 # Guide: Make the call graph corresponding to your Python run
 
 To create a call graph, corresponding to your Python script, that deploys Tudatpy, you can use any Tudatpy branch.
-You only need to add `-g` at [the right place in CMakeLists.tx](https://github.com/tudat-team/tudatpy/blob/909de22702cecd6261238b5fc266097a3175fadd/CMakeLists.txt#L325), i.e.
+The simplest way is to build Tudatpy, after you have activated the Conda environment, through 
+```
+python build.py --build-type Debug
+```
+
+A harder way is to add `-g` at [the right place in CMakeLists.tx](https://github.com/tudat-team/tudatpy/blob/909de22702cecd6261238b5fc266097a3175fadd/CMakeLists.txt#L325), i.e.
 ```
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -I\"${Boost_INCLUDE_DIRS}\"")
 ```
